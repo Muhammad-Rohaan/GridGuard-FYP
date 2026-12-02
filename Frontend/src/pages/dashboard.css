@@ -793,6 +793,182 @@
   pointer-events: none;
 }
 
+/* Demand forecast */
+
+.demand-forecast-card {
+  margin-top: 18px;
+  padding: 24px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.demand-forecast-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.demand-forecast-heading h2 {
+  color: #172b4d;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.demand-forecast-description {
+  margin-top: 6px;
+  color: #718096;
+  font-size: 12px;
+}
+
+.forecast-source {
+  flex: 0 0 auto;
+  padding: 6px 9px;
+  border: 1px solid #e5eaf0;
+  border-radius: 20px;
+  color: #718096;
+  font-size: 10px;
+}
+
+.forecast-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.forecast-metric {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #e5eaf0;
+  border-radius: 7px;
+  background: #f8fafc;
+}
+
+.forecast-metric span,
+.forecast-metric small {
+  color: #718096;
+  font-size: 11px;
+}
+
+.forecast-metric strong {
+  color: #172b4d;
+  font-size: 19px;
+  font-variant-numeric: tabular-nums;
+}
+
+.forecast-metric-actual {
+  border-top: 2px solid #38bdf8;
+}
+
+.forecast-metric-predicted {
+  border-top: 2px solid #ff8a24;
+}
+
+.forecast-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 18px;
+  color: #718096;
+  font-size: 11px;
+}
+
+.forecast-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.forecast-legend i {
+  display: inline-block;
+  width: 20px;
+  height: 0;
+  border-top: 2px solid #38bdf8;
+}
+
+.forecast-legend-actual {
+  border-color: #38bdf8;
+}
+
+.forecast-legend-predicted {
+  border-color: #ff8a24;
+  border-top-style: dashed;
+}
+
+.demand-forecast-plot {
+  margin-top: 5px;
+}
+
+.demand-forecast-plot svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.demand-forecast-plot svg:focus-visible {
+  outline: 2px solid #2875c7;
+  outline-offset: 2px;
+}
+
+.forecast-actual-line {
+  fill: none;
+  stroke: #38bdf8;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.forecast-prediction-line {
+  fill: none;
+  stroke: #ff8a24;
+  stroke-width: 2.5;
+  stroke-dasharray: 7 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.forecast-actual-point {
+  fill: #38bdf8;
+  stroke: #fff;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.forecast-prediction-point {
+  fill: #ff8a24;
+  stroke: #fff;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.forecast-tooltip rect {
+  fill: #fff;
+  stroke: #dce3eb;
+  stroke-width: 1;
+}
+
+.forecast-tooltip-actual {
+  fill: #38bdf8;
+  font: 600 10px 'Segoe UI', sans-serif;
+}
+
+.forecast-tooltip-predicted {
+  fill: #ff8a24;
+  font: 10px 'Segoe UI', sans-serif;
+}
+
+.demand-forecast-empty {
+  margin-top: 20px;
+  color: #718096;
+  font-size: 12px;
+}
+
 .chart-hint {
   margin-top: 5px;
   color: #98a4b3;
@@ -889,7 +1065,8 @@
   }
 
   .substation-card,
-  .live-chart-card {
+  .live-chart-card,
+  .demand-forecast-card {
     padding: 17px;
   }
 
@@ -900,6 +1077,14 @@
 
   .live-chart-heading {
     align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .forecast-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .demand-forecast-heading {
     flex-direction: column;
   }
 }

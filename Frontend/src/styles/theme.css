@@ -267,6 +267,7 @@ body {
 
 .chart-range-controls button:focus-visible,
 .live-chart-plot svg:focus-visible,
+.demand-forecast-plot svg:focus-visible,
 .grid-map-canvas:focus-visible {
   outline-color: var(--accent-primary);
 }
@@ -281,6 +282,76 @@ body {
 
 .chart-line {
   stroke: var(--accent-primary);
+}
+
+.demand-forecast-card {
+  border-color: var(--border-color);
+  background: var(--bg-card);
+}
+
+.demand-forecast-heading h2,
+.forecast-metric strong {
+  color: var(--text-primary);
+}
+
+.demand-forecast-description,
+.forecast-metric span,
+.forecast-metric small,
+.forecast-legend,
+.forecast-source,
+.demand-forecast-empty {
+  color: var(--text-secondary);
+}
+
+.forecast-source,
+.forecast-metric {
+  border-color: var(--border-color);
+  background: var(--bg-secondary);
+}
+
+.forecast-metric-actual {
+  border-top-color: var(--status-info);
+}
+
+.forecast-metric-predicted {
+  border-top-color: var(--accent-primary);
+}
+
+.forecast-actual-point {
+  fill: var(--status-info);
+}
+
+.forecast-prediction-point {
+  fill: var(--accent-primary);
+}
+
+.forecast-legend-actual {
+  border-color: var(--status-info);
+}
+
+.forecast-legend-predicted {
+  border-color: var(--accent-primary);
+}
+
+.forecast-actual-line {
+  stroke: var(--status-info);
+}
+
+.forecast-prediction-line {
+  stroke: var(--accent-primary);
+}
+
+.forecast-tooltip rect {
+  fill: var(--bg-card);
+  stroke: color-mix(in srgb, var(--accent-primary) 45%, transparent);
+}
+
+.forecast-tooltip-actual {
+  fill: var(--status-info);
+}
+
+.forecast-tooltip-predicted {
+  fill: var(--accent-primary);
 }
 
 .chart-point,

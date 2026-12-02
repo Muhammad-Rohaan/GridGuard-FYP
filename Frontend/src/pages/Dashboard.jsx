@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useOutletContext } from 'react-router-dom';
 import { apiLogout } from '../services/auth.js';
 import { useLiveTelemetry } from '../services/LiveTelemetryProvider.jsx';
+import DemandForecastChart from './DemandForecastChart.jsx';
 import AdminTechnicalWorkerManager from './AdminTechnicalWorkerManager.jsx';
 import AdminSubstationManager from './AdminSubstationManager.jsx';
 import './dashboard.css';
@@ -437,7 +438,13 @@ export default function Dashboard() {
   const [selectedId, setSelectedId] = useState('residential');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  const { liveData, liveError, assetOverview } = useLiveTelemetry();
+  const {
+    liveData,
+    liveError,
+    assetOverview,
+    demandHistory,
+    demandError,
+  } = useLiveTelemetry();
   const nodes = NODES.map((node) => ({
     ...node,
     label: node.id === 'substation'
@@ -559,6 +566,12 @@ export default function Dashboard() {
           {error && <p className="dashboard-error" role="alert">{error}</p>}
           {liveError && <p className="dashboard-error" role="alert">{liveError}</p>}
         </section>
+        {user.role === 'TECHNICAL_WORKER' && (
+          <>
+            <DemandForecastChart history={demandHistory} />
+            {demandError && <p className="dashboard-error" role="alert">{demandError}</p>}
+          </>
+        )}
         {user.role === 'SYS_ADMIN' && (
           <>
             <AdminTechnicalWorkerManager />
