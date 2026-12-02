@@ -33,12 +33,44 @@ async function fetchLiveReadings(signal) {
   return payload.sort((first, second) => first.recordedAt.localeCompare(second.recordedAt));
 }
 
+// Loads and validates the actual and predicted values for one live sample.
+async function fetchDemandForecast(signal, loadKw, time) {
+  const apiBase = import.meta.env.VITE_API_BASE_URL || '/api';
+  const query = new URLSearchParams({ loadKw: String(loadKw), time });
+  const response = await fetch(`${apiBase}/demand?${query}`, { credentials: 'include', signal });
+  const contentType = response.headers.get('content-type') || '';
+  const body = contentType.includes('application/json')
+    ? await response.json()
+    : await response.text();
+
+  if (!response.ok) {
+    const message = typeof body === 'string' ? body : body.message || body.error;
+    throw new Error(message || `Demand forecast request failed (${response.status}).`);
+  }
+
+  const forecast = typeof body === 'string' ? JSON.parse(body) : body;
+  if (
+    !forecast
+    || !Number.isFinite(forecast.actualKw)
+    || !Number.isFinite(forecast.predictedKw)
+    || !Number.isFinite(forecast.forecastKw)
+    || !Number.isFinite(Date.parse(forecast.time))
+    || !Number.isFinite(Date.parse(forecast.forecastFor))
+  ) {
+    throw new Error('Demand forecast response is missing valid values or timestamps.');
+  }
+
+  return forecast;
+}
+
 // Shares clock-synchronized readings, asset details, and chart history across routes.
 export function LiveTelemetryProvider({ children }) {
   const [liveData, setLiveData] = useState(null);
   const [liveError, setLiveError] = useState('');
   const [history, setHistory] = useState([]);
   const [assetOverview, setAssetOverview] = useState(null);
+  const [demandHistory, setDemandHistory] = useState([]);
+  const [demandError, setDemandError] = useState('');
 
   useEffect(() => {
     let active = true;
@@ -118,8 +150,41 @@ export function LiveTelemetryProvider({ children }) {
     };
   }, []);
 
+  useEffect(() => {
+    const loadKw = liveData?.area?.currentLoadKw;
+    const time = liveData?.simTime;
+    if (!Number.isFinite(loadKw) || !time) return undefined;
+
+    const controller = new AbortController();
+    fetchDemandForecast(controller.signal, loadKw, time)
+      .then((forecast) => {
+        if (controller.signal.aborted) return;
+        const point = {
+          timestamp: Date.parse(forecast.time),
+          actualKw: forecast.actualKw,
+          predictedKw: forecast.predictedKw,
+          source: forecast.source,
+        };
+        setDemandHistory((previous) => [...previous, point].slice(-HISTORY_LIMIT));
+        setDemandError('');
+      })
+      .catch((requestError) => {
+        if (controller.signal.aborted || requestError.name === 'AbortError') return;
+        setDemandError(requestError.message);
+      });
+
+    return () => controller.abort();
+  }, [liveData]);
+
   return (
-    <LiveTelemetryContext.Provider value={{ liveData, liveError, history, assetOverview }}>
+    <LiveTelemetryContext.Provider value={{
+      liveData,
+      liveError,
+      history,
+      assetOverview,
+      demandHistory,
+      demandError,
+    }}>
       {children}
     </LiveTelemetryContext.Provider>
   );
