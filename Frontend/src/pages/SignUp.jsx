@@ -4,16 +4,6 @@ import AuthShell from "../components/AuthShell.jsx";
 import { apiSignup } from "../services/auth.js";
 import { User, Mail, Lock, Eye, EyeOff } from "../components/icons.jsx";
 
-const strengthOf = (p) =>
-  [
-    p.length >= 8,
-    /[A-Z]/.test(p),
-    /[0-9]/.test(p),
-    /[^A-Za-z0-9]/.test(p),
-  ].filter(Boolean).length;
-
-const STRENGTH = ["EMPTY", "WEAK", "FAIR", "GOOD", "STRONG"];
-
 export default function SignUp() {
   const nav = useNavigate();
   const [f, setF] = useState({
@@ -28,7 +18,6 @@ export default function SignUp() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
-  const level = strengthOf(f.password);
 
   const submit = async (e) => {
     e.preventDefault();
@@ -138,15 +127,6 @@ export default function SignUp() {
               />
             </div>
           </div>
-        </div>
-
-        <div className="strength" data-level={level}>
-          <div className="strength-bars">
-            {[1, 2, 3, 4].map((n) => (
-              <span key={n} className={n <= level ? "active" : ""} />
-            ))}
-          </div>
-          <span>{STRENGTH[level]}</span>
         </div>
 
         <button className="btn-primary" type="submit" disabled={loading}>
