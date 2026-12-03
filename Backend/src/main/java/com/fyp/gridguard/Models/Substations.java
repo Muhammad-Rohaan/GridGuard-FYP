@@ -40,9 +40,9 @@ public class Substations {
     @Column(nullable = false)
     private String status;
 
-    private Double capacityKw;    // e.g. 5000.0
+    private Double capacityKw;
 
-    private Double currentLoadKw; // updated by tick engine
+    private Double currentLoadKw; // not imp
 
     public Substations(String code, String name, String subProfileType, String status, Double capacityKw, Double currentLoadKw) {
         this.code = code;

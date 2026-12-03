@@ -25,6 +25,14 @@ import lombok.ToString;
 @AllArgsConstructor 
 @NoArgsConstructor 
 @ToString 
+
+/**
+ * 
+ * ResidentialLoadReading
+ * its for residential till now because right now we have only three areas power consumption data
+ * for residential area
+ * when other areas added it will be load readings for others... 
+ */
 public class ResidentialLoadReading {  // Residential Power consumption, 5s of interval
 
     @Id
@@ -36,7 +44,7 @@ public class ResidentialLoadReading {  // Residential Power consumption, 5s of i
     private Areas area;
 
     private LocalDateTime recordedAt; // 2017-01-01 00:00:00
-    private Double loadKw;            // 360.5
+    private Double loadKw;
 
 
 
