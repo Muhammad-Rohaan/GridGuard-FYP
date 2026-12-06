@@ -33,7 +33,7 @@ public class PowerReadings { // Substation reading
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "substation_id", nullable = false)
     @ToString.Exclude
-    private Substations substation;
+    private ResidentialSubstation substation;
 
     @Column(name = "power_consumption_kw", nullable = false)
     private Double powerConsumptionKw;

@@ -8,26 +8,25 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
-import lombok.*;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
 @Entity
-@Table (name = "substations")
-@Getter 
-@Setter 
-@AllArgsConstructor 
-@NoArgsConstructor 
-@ToString 
-public class Substations {
+@Table (name = "residential_substation")
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@ToString
+public class ResidentialSubstation {
 
     /// Will be updated after Feature Engineering
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long substationId;
-    
+
     @Column(nullable = false)
     private String code;
 
@@ -36,7 +35,7 @@ public class Substations {
 
     @Column(nullable = false)
     private String subProfileType;
-    
+
     @Column(nullable = false)
     private String status;
 
@@ -44,7 +43,7 @@ public class Substations {
 
     private Double currentLoadKw; // not imp
 
-    public Substations(String code, String name, String subProfileType, String status, Double capacityKw, Double currentLoadKw) {
+    public ResidentialSubstation(String code, String name, String subProfileType, String status, Double capacityKw, Double currentLoadKw) {
         this.code = code;
         this.name = name;
         this.subProfileType = subProfileType;

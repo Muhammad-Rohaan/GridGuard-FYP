@@ -35,3 +35,14 @@ ALTER TABLE users DROP CONSTRAINT users_roles_check;
 ALTER TABLE users
 ADD CONSTRAINT users_roles_check
 CHECK (roles IN ('USER', 'TECHNICAL_WORKER', 'SYS_ADMIN'));
+
+
+-- 
+
+SELECT * FROM residential_load_readings
+            WHERE TO_CHAR(recorded_at, 'YYYY') = '0001'
+            ORDER BY recorded_at ASC;
+
+
+
+			

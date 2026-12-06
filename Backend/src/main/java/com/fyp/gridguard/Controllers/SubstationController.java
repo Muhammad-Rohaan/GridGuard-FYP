@@ -12,9 +12,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.fyp.gridguard.DTOs.SubstationsRequestDTO;
-import com.fyp.gridguard.Models.Substations;
+import com.fyp.gridguard.Models.ResidentialSubstation;
 import com.fyp.gridguard.Routes.SubstationRoutes;
-import com.fyp.gridguard.Services.SubstationService;
+import com.fyp.gridguard.Services.ResidentialSubstationService;
 
 import java.util.List;
 
@@ -24,7 +24,7 @@ import java.util.List;
 public class SubstationController extends SubstationRoutes{
 
     @Autowired
-    private SubstationService substationService;
+    private ResidentialSubstationService substationService;
 
     @Override
     @PostMapping("/register-substation")
@@ -40,9 +40,9 @@ public class SubstationController extends SubstationRoutes{
 
     @Override
     @GetMapping("/fetch-subs")
-    public ResponseEntity<List<Substations>> fetchAllSubstations() { // Not performed API Testing
+    public ResponseEntity<List<ResidentialSubstation>> fetchAllSubstations() { // Not performed API Testing
         try {
-            List<Substations> substations = substationService.fetchAllSubstations();
+            List<ResidentialSubstation> substations = substationService.fetchAllSubstations();
 
             return ResponseEntity.status(200).body(substations);
         } catch (Exception e) {

@@ -23,7 +23,7 @@ public class Areas {
 
     @ManyToOne
     @JoinColumn(name = "substation_id")
-    private Substations substation;
+    private ResidentialSubstation substation;
 
     private Double currentLoadKw;
     private LocalDateTime updatedAt;

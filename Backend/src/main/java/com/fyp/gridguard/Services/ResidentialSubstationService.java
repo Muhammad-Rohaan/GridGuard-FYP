@@ -6,20 +6,20 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.fyp.gridguard.DTOs.SubstationsRequestDTO;
-import com.fyp.gridguard.Models.Substations;
-import com.fyp.gridguard.Repositories.SubstationRepo;
+import com.fyp.gridguard.Models.ResidentialSubstation;
+import com.fyp.gridguard.Repositories.ResidentialSubstationRepo;
 
 @Service
-public class SubstationService {
+public class ResidentialSubstationService {
 
     @Autowired
-    private SubstationRepo substationRepo;
+    private ResidentialSubstationRepo substationRepo;
 
     // Maps the request fields to a new entity and persists it.
     public String addSubstation(SubstationsRequestDTO substationsRequestDTO) {
         try {
             if (substationsRequestDTO != null) {
-                Substations newSubstation = new Substations(
+                ResidentialSubstation newSubstation = new ResidentialSubstation(
                         substationsRequestDTO.getCode(),
                         substationsRequestDTO.getName(),
                         substationsRequestDTO.getSubProfileType(),
@@ -45,7 +45,7 @@ public class SubstationService {
     }
 
     // Loads all persisted substations for the management list.
-    public List<Substations> fetchAllSubstations() {
+    public List<ResidentialSubstation> fetchAllSubstations() {
         try {
             return substationRepo.findAll();
         } catch (Exception e) {
