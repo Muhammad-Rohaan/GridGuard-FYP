@@ -2,7 +2,7 @@ package com.fyp.gridguard.Services;
 
 import java.util.List;
 
-import com.fyp.gridguard.Models.Substations;
+import com.fyp.gridguard.Models.Substation;
 import com.fyp.gridguard.Repositories.SubstationRepo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -19,7 +19,7 @@ public class SubstationService {
     public String addSubstation(SubstationsRequestDTO substationsRequestDTO) {
         try {
             if (substationsRequestDTO != null) {
-                Substations newSubstation = new Substations(
+                Substation newSubstation = new Substation(
                         substationsRequestDTO.getCode(),
                         substationsRequestDTO.getName(),
                         substationsRequestDTO.getSubProfileType(),
@@ -45,7 +45,7 @@ public class SubstationService {
     }
 
     // Loads all persisted substations for the management list.
-    public List<Substations> fetchAllSubstations() {
+    public List<Substation> fetchAllSubstations() {
         try {
             return substationRepo.findAll();
         } catch (Exception e) {
