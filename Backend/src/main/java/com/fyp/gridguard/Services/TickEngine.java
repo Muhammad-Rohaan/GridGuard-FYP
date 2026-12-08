@@ -1,10 +1,10 @@
 // package com.fyp.gridguard.Services;
 
 //import com.fyp.gridguard.Models.Areas;
-//import com.fyp.gridguard.Models.ResidentialSubstation;
+//import com.fyp.gridguard.Models.Substations;
 //import com.fyp.gridguard.Repositories.AreaRepo;
 //import com.fyp.gridguard.Repositories.LoadReadingRepo;
-//import com.fyp.gridguard.Repositories.ResidentialSubstationRepo;
+//import com.fyp.gridguard.Repositories.SubstationRepo;
 //import jakarta.transaction.Transactional;
 //import lombok.RequiredArgsConstructor;
 //import org.springframework.scheduling.annotation.Scheduled;
@@ -19,7 +19,7 @@
 //
 //    private final SimulationClock clock;
 //    private final AreaRepo areaRepo;
-//    private final ResidentialSubstationRepo substationRepo;
+//    private final SubstationRepo substationRepo;
 //    private final LoadReadingRepo loadReadingRepo;
 //
 //    // Runs every 5 seconds (real time)
@@ -49,7 +49,7 @@
 //
 //        // 5. Update the single substation load
 //        // (because only one area exists, substation load = area load)
-//        ResidentialSubstation substation = area.getSubstation();
+//        Substations substation = area.getSubstation();
 //        substation.setCurrentLoadKw(area.getCurrentLoadKw());
 //        substationRepo.save(substation);
 //    }
@@ -61,10 +61,10 @@
 
 import com.fyp.gridguard.Models.Areas;
 import com.fyp.gridguard.Models.LoadReading;
-import com.fyp.gridguard.Models.ResidentialSubstation;
+import com.fyp.gridguard.Models.Substations;
 import com.fyp.gridguard.Repositories.AreaRepo;
 import com.fyp.gridguard.Repositories.LoadReadingRepo;
-import com.fyp.gridguard.Repositories.ResidentialSubstationRepo;
+import com.fyp.gridguard.Repositories.SubstationRepo;
 import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -83,7 +83,7 @@ public class TickEngine {
 
 private final SimulationClock clock;
     private final AreaRepo areaRepository;
-    private final ResidentialSubstationRepo substationRepository;
+    private final SubstationRepo substationRepository;
     private final LoadReadingRepo loadReadingRepository;
     
     @PostConstruct
@@ -129,7 +129,7 @@ clock.advance(5);
             areaRepository.save(area);
 
             // 5. Update Substation
-            ResidentialSubstation substation = area.getSubstation(); // or fetch by ID
+            Substations substation = area.getSubstation(); // or fetch by ID
             if (substation != null) {
                 substation.setCurrentLoadKw(load);
                 substationRepository.save(substation);

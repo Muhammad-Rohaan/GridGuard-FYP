@@ -2,30 +2,30 @@ package com.fyp.gridguard.Services;
 
 import java.util.List;
 
+import com.fyp.gridguard.Models.Substations;
+import com.fyp.gridguard.Repositories.SubstationRepo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.fyp.gridguard.DTOs.SubstationsRequestDTO;
-import com.fyp.gridguard.Models.ResidentialSubstation;
-import com.fyp.gridguard.Repositories.ResidentialSubstationRepo;
 
 @Service
-public class ResidentialSubstationService {
+public class SubstationService {
 
     @Autowired
-    private ResidentialSubstationRepo substationRepo;
+    private SubstationRepo substationRepo;
 
     // Maps the request fields to a new entity and persists it.
     public String addSubstation(SubstationsRequestDTO substationsRequestDTO) {
         try {
             if (substationsRequestDTO != null) {
-                ResidentialSubstation newSubstation = new ResidentialSubstation(
+                Substations newSubstation = new Substations(
                         substationsRequestDTO.getCode(),
                         substationsRequestDTO.getName(),
                         substationsRequestDTO.getSubProfileType(),
                         substationsRequestDTO.getStatus(),
-                        substationsRequestDTO.getCapacityKw(),
-                        substationsRequestDTO.getCurrentLoadKw()
+                        substationsRequestDTO.getCapacityKw()
+//                        substationsRequestDTO.getCurrentLoadKw()
                 );
                 if (substationRepo.count() < 3) {
                     substationRepo.save(newSubstation);
@@ -45,7 +45,7 @@ public class ResidentialSubstationService {
     }
 
     // Loads all persisted substations for the management list.
-    public List<ResidentialSubstation> fetchAllSubstations() {
+    public List<Substations> fetchAllSubstations() {
         try {
             return substationRepo.findAll();
         } catch (Exception e) {
@@ -59,10 +59,10 @@ public class ResidentialSubstationService {
                 .map(substation -> {
                     substation.setCode(substationsRequestDTO.getCode());
                     substation.setName(substationsRequestDTO.getName());
-                    substation.setSubProfileType(substationsRequestDTO.getSubProfileType());
+                    substation.setProfileType(substationsRequestDTO.getSubProfileType());
                     substation.setStatus(substationsRequestDTO.getStatus());
                     substation.setCapacityKw(substationsRequestDTO.getCapacityKw());
-                    substation.setCurrentLoadKw(substationsRequestDTO.getCurrentLoadKw());
+//                    substation.setCurrentLoadKw(substationsRequestDTO.getCurrentLoadKw());
                     substationRepo.save(substation);
                     return true;
                 })

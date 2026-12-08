@@ -1,11 +1,8 @@
 package com.fyp.gridguard.Models;
 
-import java.awt.geom.Area;
 import java.time.LocalDateTime;
 
-import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -28,12 +25,12 @@ import lombok.ToString;
 
 /**
  * 
- * ResidentialLoadReading
+ * LoadReading
  * its for residential till now because right now we have only three areas power consumption data
  * for residential area
  * when other areas added it will be load readings for others... 
  */
-public class ResidentialLoadReading {  // Residential Power consumption, 5s of interval
+public class LoadReading {  // Residential Power consumption, 5s of interval
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
