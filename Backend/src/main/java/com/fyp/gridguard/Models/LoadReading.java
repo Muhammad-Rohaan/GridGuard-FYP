@@ -16,7 +16,7 @@ import lombok.Setter;
 import lombok.ToString;
 
 @Entity
-@Table (name = "residential_load_readings")
+@Table (name = "load_readings")
 @Getter 
 @Setter 
 @AllArgsConstructor 

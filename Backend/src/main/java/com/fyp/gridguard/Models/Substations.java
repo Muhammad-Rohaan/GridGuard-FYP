@@ -10,7 +10,7 @@ import lombok.Setter;
 import lombok.ToString;
 
 @Entity
-@Table (name = "residential_substation")
+@Table (name = "substations")
 @Getter
 @Setter
 @AllArgsConstructor
