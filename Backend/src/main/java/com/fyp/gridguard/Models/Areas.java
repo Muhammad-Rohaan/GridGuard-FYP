@@ -6,6 +6,7 @@ import lombok.*;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 @Entity
 @Table (name = "areas")
@@ -41,6 +42,10 @@ public class Areas {
 
     public Areas(String name, String code, String type, Long substationId, Double currentLoadKw) {
 
+    }
+
+    public Areas(String name, String code, String type, Optional<Substation> existingSub, Double currentLoadKw) {
+        
     }
 
 //    // Optional: If you want to query load readings from an area
