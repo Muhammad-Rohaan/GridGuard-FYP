@@ -10,7 +10,7 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @NoArgsConstructor
 public class AreaDTO {
-    private Long id;
+    
     private String name;
     private String code;
     private String type;

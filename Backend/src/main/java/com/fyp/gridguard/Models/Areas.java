@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Entity
-@Table (name = "areas")
+@Table(name = "areas")
 @Getter
 @Setter
 @AllArgsConstructor
@@ -40,17 +40,24 @@ public class Areas {
         this.currentLoadKw = currentLoadKw;
     }
 
-    public Areas(String name, String code, String type, Long substationId, Double currentLoadKw) {
+    // public Areas(String name, String code, String type, Long substationId, Double
+    // currentLoadKw) {
 
-    }
+    // }
 
     public Areas(String name, String code, String type, Optional<Substation> existingSub, Double currentLoadKw) {
-        
+        this.name = name;
+        this.code = code;
+        this.type = type;
+        this.substation = existingSub.orElseThrow(
+            () -> new IllegalArgumentException("Substation is required"));
+        this.currentLoadKw = currentLoadKw;
     }
 
-//    // Optional: If you want to query load readings from an area
-//    @OneToMany(mappedBy = "area", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-//    @JsonIgnore
-//    private List<LoadReading> loadReadings;
+    // // Optional: If you want to query load readings from an area
+    // @OneToMany(mappedBy = "area", cascade = CascadeType.ALL, fetch =
+    // FetchType.LAZY)
+    // @JsonIgnore
+    // private List<LoadReading> loadReadings;
 
 }

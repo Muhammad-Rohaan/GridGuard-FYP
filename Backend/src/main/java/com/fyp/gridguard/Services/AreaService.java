@@ -35,10 +35,13 @@ public class AreaService {
                         existingSub,
                         area.getCurrentLoadKw()
                 );
-            } else {
+                areaRepo.save(newArea);
+                return "Area Registered Successfully";
 
+            } else {
+                return "Area details are required.";
             }
-            return null;
+            
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
