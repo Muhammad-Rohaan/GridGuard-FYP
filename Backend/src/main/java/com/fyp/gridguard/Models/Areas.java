@@ -31,6 +31,18 @@ public class Areas {
     private Double currentLoadKw;
     private LocalDateTime updatedAt;
 
+    public Areas(String name, String code, String type, Substation substation, Double currentLoadKw) {
+        this.name = name;
+        this.code = code;
+        this.type = type;
+        this.substation = substation;
+        this.currentLoadKw = currentLoadKw;
+    }
+
+    public Areas(String name, String code, String type, Long substationId, Double currentLoadKw) {
+
+    }
+
 //    // Optional: If you want to query load readings from an area
 //    @OneToMany(mappedBy = "area", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
 //    @JsonIgnore
