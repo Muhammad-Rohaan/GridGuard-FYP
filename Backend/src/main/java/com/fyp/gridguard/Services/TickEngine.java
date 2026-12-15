@@ -1,7 +1,7 @@
 // package com.fyp.gridguard.Services;
 
 //import com.fyp.gridguard.Models.Areas;
-//import com.fyp.gridguard.Models.Substations;
+//import com.fyp.gridguard.Models.Substation;
 //import com.fyp.gridguard.Repositories.AreaRepo;
 //import com.fyp.gridguard.Repositories.LoadReadingRepo;
 //import com.fyp.gridguard.Repositories.SubstationRepo;
@@ -49,7 +49,7 @@
 //
 //        // 5. Update the single substation load
 //        // (because only one area exists, substation load = area load)
-//        Substations substation = area.getSubstation();
+//        Substation substation = area.getSubstation();
 //        substation.setCurrentLoadKw(area.getCurrentLoadKw());
 //        substationRepo.save(substation);
 //    }
@@ -61,7 +61,7 @@
 
 import com.fyp.gridguard.Models.Areas;
 import com.fyp.gridguard.Models.LoadReading;
-import com.fyp.gridguard.Models.Substations;
+import com.fyp.gridguard.Models.Substation;
 import com.fyp.gridguard.Repositories.AreaRepo;
 import com.fyp.gridguard.Repositories.LoadReadingRepo;
 import com.fyp.gridguard.Repositories.SubstationRepo;
@@ -129,7 +129,7 @@ clock.advance(5);
             areaRepository.save(area);
 
             // 5. Update Substation
-            Substations substation = area.getSubstation(); // or fetch by ID
+            Substation substation = area.getSubstation(); // or fetch by ID
             if (substation != null) {
                 substation.setCurrentLoadKw(load);
                 substationRepository.save(substation);

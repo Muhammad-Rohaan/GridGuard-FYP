@@ -2,12 +2,12 @@ package com.fyp.gridguard.Services;
 
 import java.util.List;
 
+import com.fyp.gridguard.Models.Substation;
+import com.fyp.gridguard.Repositories.SubstationRepo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.fyp.gridguard.DTOs.SubstationsRequestDTO;
-import com.fyp.gridguard.Models.Substations;
-import com.fyp.gridguard.Repositories.SubstationRepo;
 
 @Service
 public class SubstationService {
@@ -19,13 +19,13 @@ public class SubstationService {
     public String addSubstation(SubstationsRequestDTO substationsRequestDTO) {
         try {
             if (substationsRequestDTO != null) {
-                Substations newSubstation = new Substations(
+                Substation newSubstation = new Substation(
                         substationsRequestDTO.getCode(),
                         substationsRequestDTO.getName(),
                         substationsRequestDTO.getSubProfileType(),
                         substationsRequestDTO.getStatus(),
-                        substationsRequestDTO.getCapacityKw(),
-                        substationsRequestDTO.getCurrentLoadKw()
+                        substationsRequestDTO.getCapacityKw()
+//                        substationsRequestDTO.getCurrentLoadKw()
                 );
                 if (substationRepo.count() < 3) {
                     substationRepo.save(newSubstation);
@@ -45,7 +45,7 @@ public class SubstationService {
     }
 
     // Loads all persisted substations for the management list.
-    public List<Substations> fetchAllSubstations() {
+    public List<Substation> fetchAllSubstations() {
         try {
             return substationRepo.findAll();
         } catch (Exception e) {
@@ -59,10 +59,10 @@ public class SubstationService {
                 .map(substation -> {
                     substation.setCode(substationsRequestDTO.getCode());
                     substation.setName(substationsRequestDTO.getName());
-                    substation.setSubProfileType(substationsRequestDTO.getSubProfileType());
+                    substation.setProfileType(substationsRequestDTO.getSubProfileType());
                     substation.setStatus(substationsRequestDTO.getStatus());
                     substation.setCapacityKw(substationsRequestDTO.getCapacityKw());
-                    substation.setCurrentLoadKw(substationsRequestDTO.getCurrentLoadKw());
+//                    substation.setCurrentLoadKw(substationsRequestDTO.getCurrentLoadKw());
                     substationRepo.save(substation);
                     return true;
                 })

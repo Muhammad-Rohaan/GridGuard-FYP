@@ -1,5 +1,6 @@
 package com.fyp.gridguard.Controllers;
 
+import com.fyp.gridguard.Models.Substation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -12,7 +13,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.fyp.gridguard.DTOs.SubstationsRequestDTO;
-import com.fyp.gridguard.Models.Substations;
 import com.fyp.gridguard.Routes.SubstationRoutes;
 import com.fyp.gridguard.Services.SubstationService;
 
@@ -40,9 +40,9 @@ public class SubstationController extends SubstationRoutes{
 
     @Override
     @GetMapping("/fetch-subs")
-    public ResponseEntity<List<Substations>> fetchAllSubstations() { // Not performed API Testing
+    public ResponseEntity<List<Substation>> fetchAllSubstations() { // Not performed API Testing
         try {
-            List<Substations> substations = substationService.fetchAllSubstations();
+            List<Substation> substations = substationService.fetchAllSubstations();
 
             return ResponseEntity.status(200).body(substations);
         } catch (Exception e) {

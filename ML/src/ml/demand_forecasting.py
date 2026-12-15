@@ -35,6 +35,8 @@ test = df.iloc[split:]
 model = XGBRegressor(n_estimators=200, learning_rate=0.05, max_depth=4)
 model.fit(train[features], train["target"])
 
+""""
+
 # ---------- 5. Check the result ----------
 # prediction = model.predict(test[features])
 
@@ -57,7 +59,9 @@ model.fit(train[features], train["target"])
 # plt.savefig("forecast_plot.png")
 # plt.show()
 
+"""
 
 os.makedirs("models", exist_ok=True)
 model.save_model("models/xgb_demand.json")
 print("Model saved.")
+

@@ -3,16 +3,16 @@ import time
 import pandas as pd
 from xgboost import XGBRegressor
 
-# ---------- 1. Load and clean the data ----------
+# Load and clean the data
 df = pd.read_csv("data/Electric PowerLoad Data_CSVs/Residential/RESD5MIN_clean_dataset.csv")
 df = df.rename(columns={"Time": "time", "Power (kW)": "load"})
 df["time"] = pd.to_datetime(df["time"])
 df = df.drop_duplicates("time")
 df = df.set_index("time")[["load"]].sort_index()
-actual = df["load"]                           # 5-minute readings
-df = df.resample("15min").mean()              # 15-minute rows for the model
+actual = df["load"]  # 5-minute readings
+df = df.resample("15min").mean()  # 15-minute rows for the model
 
-# ---------- 2. Feature engineering (same as the 1-hour file) ----------
+# Feature engineering same as the 1-hour file
 df["hour"] = df.index.hour
 df["load_1h_ago"] = df["load"].shift(4)
 df["average_1h"] = df["load"].rolling(4).mean()
@@ -23,7 +23,7 @@ inputs = df.dropna()
 df["target"] = df["load"].shift(-4)
 data = df.dropna()
 
-# ---------- 3. Train the model once ----------
+# Train the model once 
 split = int(len(data) * 0.8)
 train = data.iloc[:split - 4]
 model = XGBRegressor(n_estimators=200, learning_rate=0.05, max_depth=4)
