@@ -527,6 +527,7 @@ export default function Dashboard() {
 
         <section className="network-section">
           <div className="network-layout">
+          {/* Integrate React flow thing from here! */}
             <div className="map-frame">
               <GridCanvas
                 nodes={nodes}
