@@ -10,17 +10,24 @@ DB_CONFIG = {
     "password": "0000"
 }
 
-def main():
+conn = psycopg2.connect(**DB_CONFIG)
+
+def connectDB() :
+    cur = conn.cursor()
+    return cur
+
+
+def importLoadReadings():
 
     CSV_FILE = "data/Electric PowerLoad Data_CSVs/Residential/average_3year_power_5min.csv"
-    AREA_CODE = "AREA-01"
+    AREA_CODE = "AREA-R1"
 
-    conn = psycopg2.connect(**DB_CONFIG)
-    cur = conn.cursor()
+    cur = connectDB();
 
     # 1. Get area_id
     cur.execute("SELECT id FROM areas WHERE code = %s", (AREA_CODE,))
-    area_id = cur.fetchone()[0]
+    
+    area_id = cur.fetchone()[0] # index 0 because id is at idx 0;
 
     # 2. Read CSV and rename columns
     df = pd.read_csv(CSV_FILE)
@@ -48,5 +55,10 @@ def main():
     conn.close()
     print(f"Imported {len(data)} rows for {AREA_CODE}.")
 
+
+# def importResidentialSub():
+    
+
+
 if __name__ == '__main__':
-    main()
+    importLoadReadings()
