@@ -26,7 +26,7 @@ public class SubstationReadings { // Substation reading
     private Substation substation;
 
     // Mapped to 'timestamp' in DB, but named recordedAt in Java to avoid reserved words
-    @Column(name = "timestamp", nullable = false)
+    @Column(name = "recorded_at", nullable = false)
     private LocalDateTime recordedAt;
 
     private Double voltage;
